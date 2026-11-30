@@ -119,7 +119,7 @@ const About = () => {
       </section>
 
       <section aria-labelledby="projects-heading">
-        <h2 id="projects-heading" className="section-heading">Projects</h2>
+        <h2 id="projects-heading" className="section-heading section-heading-compact">Projects</h2>
         <Project
           imgsrc="fake_news_detector_logo.png"
           viewCodeLink="https://github.com/lindtseyyy/fake-news-detector-gemini-grounding.git"

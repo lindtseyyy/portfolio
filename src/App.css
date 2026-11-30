@@ -15,6 +15,7 @@ body {
 .card-sub { @apply rounded-xl; }
 .logo-frame { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-950 p-2; }
 .section-heading { @apply mb-6 text-xl font-bold tracking-tight text-white md:text-2xl; }
+.section-heading-compact { @apply mb-4 text-lg md:text-xl; }
 .text-action { @apply inline-flex items-center gap-1.5 text-xs text-neutral-400 transition-colors hover:text-white motion-reduce:transition-none md:text-sm; }
 .interactive-card { @apply transition-colors duration-200 hover:border-neutral-700 motion-reduce:transition-none; }
 .profile {
