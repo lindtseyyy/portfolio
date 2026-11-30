@@ -88,6 +88,9 @@ const About = () => {
               <Skill skillType="practice" skillTitle="Docker" />
               <Skill skillType="practice" skillTitle="Linux" />
               <Skill skillType="practice" skillTitle="Visual Studio Code" />
+              <Skill skillType="practice" skillTitle="Claude Code" />
+              <Skill skillType="practice" skillTitle="Codex" />
+              <Skill skillType="practice" skillTitle="omp" />
             </div>
           </div>
         </div>
@@ -130,6 +133,22 @@ const About = () => {
       {/**Certifications */}
       <div className="flex flex-col gap-y-4">
         <h1 className="text-3xl font-bold mb-4">Certifications</h1>
+        <Certification
+          addtlClass="min-w-24 w-24"
+          logo="sap-logo.svg"
+          title="SAP Certified - SAP Generative AI Developer"
+          description="SAP"
+          duration="November 23, 2026 - November 23, 2027"
+          credentialUrl="https://www.credly.com/badges/e2ee3576-1800-4da7-b849-4f8a6846e74b/public_url"
+        />
+        <Certification
+          addtlClass="min-w-24 w-24"
+          logo="sap-logo.svg"
+          title="SAP Certified - Back-End Developer - ABAP Cloud"
+          description="SAP"
+          duration="November 25, 2026 - November 25, 2027"
+          credentialUrl="https://www.credly.com/badges/a6043e4b-f171-41f7-b93d-622d3964a42a/public_url"
+        />
         <Certification
           addtlClass={"min-w-24 w-24"}
           logo="topcitlogo.png"
