@@ -1,62 +1,43 @@
-import React from "react";
-import Skill from "./Skill";
 import { FaGithub } from "react-icons/fa";
-import { FaLocationArrow } from "react-icons/fa6";
+import { LuArrowUpRight } from "react-icons/lu";
+import Skill from "./Skill";
 
-const Project = ({ imgsrc, title, descriptions, techstack, viewCodeLink, liveDemoLink }) => {
-  return (
-    <>
-      <div className="border-l-2 border-neutral-600 pl-8 py-2">
-        {/** Role */}
-        <div className="flex gap-x-6 mb-2 items-center">
-          <div>
-            <img
-              src={imgsrc}
-              className="rounded-md overflow-hidden h-28 max-w-80 object-cover"
-            />
-          </div>
-          <div className="flex flex-col">
-            <h3 className="font-bold text-lg">{title}</h3>
-
-            {/** Contribution */}
-            <div className="mb-4 flex flex-col gap-y-2">
-              {descriptions?.map((description) => (
-                <div className="">
-                 
-                  <p className="text-sm text-neutral-300">{description}</p>
-                </div>
-              ))}
-            </div>
-
-            {/** Tech Stack Used */}
-            <div className="flex gap-x-2 mb-4">
-              {techstack?.map((skill) => (
-                <Skill skillType="experience" skillTitle={skill} />
-              ))}
-            </div>
-
-            <div className="flex gap-x-4">
-              {viewCodeLink && <div className=" text-neutral-400 hover:text-neutral-50 duration-75">
-                <a className="flex items-center gap-x-1 cursor-pointer" href={viewCodeLink} target="_blank" rel="noopener noreferrer">
-                  <FaGithub />
-                  <p >View Code</p>
-                </a>
-                
-              </div>}
-              {liveDemoLink && (
-                <div className=" text-neutral-400 hover:text-neutral-50 duration-75">
-                  <a  className="flex items-center gap-x-1 cursor-pointer" href={liveDemoLink} target="_blank" rel="noopener noreferrer">
-                    <FaLocationArrow />
-                    <p className=" ">Live Demo</p>
-                  </a>
-                </div>
-              )}
-            </div>
-          </div>
+const Project = ({ imgsrc, title, descriptions, techstack, viewCodeLink, liveDemoLink }) => (
+  <article className="card-main grid grid-cols-1 items-center gap-6 p-6 md:grid-cols-2 md:p-8">
+    <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 p-3">
+      <img src={imgsrc} alt="" className="size-full object-contain" />
+    </div>
+    <div className="flex min-w-0 flex-col gap-4">
+      <h3 className="text-xl font-semibold text-white md:text-2xl">{title}</h3>
+      {descriptions?.map((description) => (
+        <p key={description} className="text-sm leading-relaxed text-neutral-300">{description}</p>
+      ))}
+      <ul className="flex flex-wrap gap-2" aria-label="Tech stack">
+        {techstack?.map((skill) => (
+          <li key={skill}>
+            <Skill skillTitle={skill} />
+          </li>
+        ))}
+      </ul>
+      {(viewCodeLink || liveDemoLink) && (
+        <div className="flex flex-wrap items-center gap-4 pt-2">
+          {viewCodeLink && (
+            <a className="text-action" href={viewCodeLink} target="_blank" rel="noopener noreferrer">
+              <FaGithub className="size-4" aria-hidden="true" />
+              View Code
+              <LuArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          )}
+          {liveDemoLink && (
+            <a className="text-action" href={liveDemoLink} target="_blank" rel="noopener noreferrer">
+              Live Demo
+              <LuArrowUpRight className="size-4" aria-hidden="true" />
+            </a>
+          )}
         </div>
-      </div>
-    </>
-  );
-};
+      )}
+    </div>
+  </article>
+);
 
 export default Project;

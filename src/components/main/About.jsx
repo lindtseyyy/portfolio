@@ -1,191 +1,135 @@
-import React from "react";
+import { FaJava } from "react-icons/fa";
+import { LuDatabase, LuNetwork, LuOrbit, LuTerminal } from "react-icons/lu";
+import {
+  SiClaude, SiDocker, SiFlask, SiFlutter, SiGit, SiJavascript, SiLinux,
+  SiMongodb, SiNodedotjs, SiOpenai, SiPython, SiReact, SiSpringboot, SiTailwindcss, SiTypescript,
+} from "react-icons/si";
+import { VscVscode } from "react-icons/vsc";
 import Skill from "../Skill";
-import Experience from "../Experience";
 import Education from "../Education";
 import Project from "../Project";
 import Certification from "../Certification";
 
+import { ProfileLinks } from "./Profile";
+
+const skillGroups = [
+  { title: "Languages", skills: [
+    ["JavaScript", SiJavascript], ["TypeScript", SiTypescript], ["Python", SiPython], ["Java", FaJava],
+  ] },
+  { title: "Frontend & UI", skills: [
+    ["React", SiReact], ["React Native", SiReact], ["Flutter", SiFlutter], ["Tailwind CSS", SiTailwindcss],
+  ] },
+  { title: "Backend & Data", skills: [
+    ["Node.js", SiNodedotjs], ["Spring Boot", SiSpringboot], ["Flask", SiFlask],
+    ["REST APIs", LuNetwork], ["SQL", LuDatabase], ["MongoDB", SiMongodb],
+  ] },
+  { title: "DevOps & Tools", skills: [
+    ["Docker", SiDocker], ["Git", SiGit], ["Linux", SiLinux],
+    ["VS Code", VscVscode], ["Claude Code", SiClaude], ["Codex", SiOpenai], ["omp", LuTerminal],
+    ["Antigravity", LuOrbit],
+  ] },
+];
+
 const About = () => {
   return (
-    <div className="flex flex-col gap-y-6">
-      {/**About Me */}
-      <div className="flex flex-col gap-y-4">
-        <div>
-          <h1 className="text-3xl font-bold mb-4">About Me</h1>
-          <p className="text-neutral-400">
-            I'm a 3rd-year Computer Science student with a passion for building
-            impactful AI-powered solutions. I bridge machine learning and
-            software development to design intelligent systems that go beyond
-            theory — from ideation and model training to integration and
-            deployment.
-          </p>
+    <div className="grid gap-16">
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading" className="section-heading">About Me</h2>
+        <div className="about-intro card-main grid grid-cols-1 md:grid-cols-3">
+          <div className="min-w-0 p-6 md:col-span-2">
+            <p className="text-sm leading-relaxed text-neutral-300">
+              I'm a 4th-year Computer Science student with a passion for building
+              impactful AI-powered solutions. I bridge machine learning and
+              software development to design intelligent systems that go beyond
+              theory — from ideation and model training to integration and
+              deployment.
+            </p>
+            <h3>Interests</h3>
+            <div className="flex flex-wrap gap-2">
+              <Skill skillTitle="Artificial Intelligence" />
+              <Skill skillTitle="Machine Learning" />
+              <Skill skillTitle="NLP" />
+              <Skill skillTitle="Computer Vision" />
+            </div>
+          </div>
+          <ProfileLinks />
         </div>
+      </section>
 
-        {/**Interests */}
-        <div className="flex flex-col gap-y-2">
-          <h2 className="font-semibold text-lg">Interests</h2>
-          <div className="flex flex-wrap gap-x-2 gap-y-2">
-            <Skill skillType="interest" skillTitle="Artificial Intelligence" />
-            <Skill skillType="interest" skillTitle="Machine Learning" />
-            <Skill skillType="interest" skillTitle="NLP" />
-            <Skill skillType="interest" skillTitle="Computer Vision" />
-          </div>
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading" className="section-heading">Skills</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {skillGroups.map(({ title, skills }) => (
+            <div key={title} className="card-sub flex flex-col justify-start p-5">
+              <h3 className="mb-3 text-xs font-semibold tracking-wider text-neutral-400 uppercase md:text-sm">{title}</h3>
+              <div className="flex flex-wrap gap-2">
+                {skills.map(([name, icon]) => <Skill key={name} skillTitle={name} icon={icon} />)}
+              </div>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {/**Skills */}
-      <div>
-        <h1 className="text-3xl font-bold mb-4">Skills</h1>
-
-        <div className="flex flex-col gap-y-4">
-          {/**Languages */}
-          <div className="flex flex-col gap-y-2">
-            <h2 className="font-semibold text-lg">Languages</h2>
-            <div className="flex flex-wrap gap-x-2 gap-y-2">
-              <Skill skillType="language" skillTitle="JavaScript" />
-              <Skill skillType="language" skillTitle="TypeScript" />
-              <Skill skillType="language" skillTitle="Java" />
-              <Skill skillType="language" skillTitle="Python" />
-            </div>
-          </div>
-
-          {/**Frameworks */}
-          <div className="flex flex-col gap-y-2">
-            <h2 className="font-semibold text-lg">Frameworks</h2>
-            <div className="flex flex-wrap gap-x-2 gap-y-2">
-              <Skill skillType="framework" skillTitle="React JS" />
-              <Skill skillType="framework" skillTitle="React Native" />
-              <Skill skillType="framework" skillTitle="Spring Boot" />
-              <Skill skillType="framework" skillTitle="Flask" />
-              <Skill skillType="framework" skillTitle="Flutter" />
-              <Skill skillType="framework" skillTitle="Tailwind CSS" />
-            </div>
-          </div>
-
-          {/**Backend */}
-          <div className="flex flex-col gap-y-2">
-            <h2 className="font-semibold text-lg">Backend</h2>
-            <div className="flex flex-wrap gap-x-2 gap-y-2">
-              <Skill skillType="backend" skillTitle="REST APIs" />
-              <Skill skillType="backend" skillTitle="Node.js" />
-            </div>
-          </div>
-
-          {/**Databases */}
-          <div className="flex flex-col gap-y-2">
-            <h2 className="font-semibold text-lg">Databases</h2>
-            <div className="flex flex-wrap gap-x-2 gap-y-2">
-              <Skill skillType="database" skillTitle="SQL" />
-              <Skill skillType="database" skillTitle="MongoDB" />
-            </div>
-          </div>
-
-          {/**Practices */}
-          <div className="flex flex-col gap-y-2">
-            <h2 className="font-semibold">Practices & Tools</h2>
-            <div className="flex flex-wrap gap-x-2 gap-y-2">
-              <Skill skillType="practice" skillTitle="Git" />
-              <Skill skillType="practice" skillTitle="Docker" />
-              <Skill skillType="practice" skillTitle="Linux" />
-              <Skill skillType="practice" skillTitle="Visual Studio Code" />
-              <Skill skillType="practice" skillTitle="Claude Code" />
-              <Skill skillType="practice" skillTitle="Codex" />
-              <Skill skillType="practice" skillTitle="omp" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/**Experiences */}
-      {/* <div className="flex flex-col gap-y-4">
-        <h1 className="text-3xl font-bold mb-4">Experience</h1>
-        <Experience
-          role="CTO & Founder"
-          location="Shifti, Melbourne, Victoria"
-          duration="April 2023 - Present"
-          contributions={[
-            "Led the development of an innovative AI-powered shift scheduling platform for the employees",
-            "Led the development of an innovative AI-powered shift scheduling platform for the employees",
-            "Led the development of an innovative AI-powered shift scheduling platform for the employees",
-            "Led the development of an innovative AI-powered shift scheduling platform for the employees",
-          ]}
-          skills={[
-            "NextJS",
-            "Supabase",
-            "React Native",
-            "Expo",
-            "Machine Learning",
-          ]}
-        />
-      </div> */}
-
-      {/**Education */}
-      <div className="flex flex-col gap-y-4">
-        <h1 className="text-3xl font-bold mb-4">Education</h1>
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading" className="section-heading">Education</h2>
         <Education
           logo="tiplogo.png"
           degree="Bachelor of Science in Computer Science"
           location="Technological Institute of the Philippines - Quezon City"
-          duration="August 2021 - Present"
+          duration="Aug 2021 – Present"
         />
-      </div>
+      </section>
 
-      {/**Certifications */}
-      <div className="flex flex-col gap-y-4">
-        <h1 className="text-3xl font-bold mb-4">Certifications</h1>
-        <Certification
-          addtlClass="min-w-24 w-24"
-          logo="sap-logo.svg"
-          title="SAP Certified - SAP Generative AI Developer"
-          description="SAP"
-          duration="November 23, 2026 - November 23, 2027"
-          credentialUrl="https://www.credly.com/badges/e2ee3576-1800-4da7-b849-4f8a6846e74b/public_url"
-        />
-        <Certification
-          addtlClass="min-w-24 w-24"
-          logo="sap-logo.svg"
-          title="SAP Certified - Back-End Developer - ABAP Cloud"
-          description="SAP"
-          duration="November 25, 2026 - November 25, 2027"
-          credentialUrl="https://www.credly.com/badges/a6043e4b-f171-41f7-b93d-622d3964a42a/public_url"
-        />
-        <Certification
-          addtlClass={"min-w-24 w-24"}
-          logo="topcitlogo.png"
-          title="Level 4 (Proficient) - 799 Points"
-          description="TOPCIT (Test of Practical Competency in IT)"
-          duration="December 15, 2025 - Present"
-        />
-     
-        <Certification
-          addtlClass={"min-w-24 w-24"}
-          logo="oraclecloud.png"
-          title="OCI 2025 Certified AI Data Science Professional"
-          description="Oracle (1Z0-1110-25)"
-          duration="August 28, 2025 - August 28, 2027"
-        />
-           <Certification
-          addtlClass={"min-w-24 w-24"}
-          logo="oraclecloud.png"
-          title="OCI 2025 Certified AI Foundations Associate"
-          description="Oracle (1Z0-1122-25)"
-          duration="July 18, 2025 - July 18, 2027"
-        />
-      </div>
+      <section aria-labelledby="certifications-heading">
+        <h2 id="certifications-heading" className="section-heading">Certifications</h2>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Certification
+            logo="sap-logo.svg"
+            title="SAP Certified - SAP Generative AI Developer"
+            description="SAP"
+            duration="Nov 2026 – Nov 2027"
+            credentialUrl="https://www.credly.com/badges/e2ee3576-1800-4da7-b849-4f8a6846e74b/public_url"
+          />
+          <Certification
+            logo="sap-logo.svg"
+            title="SAP Certified - Back-End Developer - ABAP Cloud"
+            description="SAP"
+            duration="Nov 2026 – Nov 2027"
+            credentialUrl="https://www.credly.com/badges/a6043e4b-f171-41f7-b93d-622d3964a42a/public_url"
+          />
+          <Certification
+            logo="topcitlogo.png"
+            title="Level 4 (Proficient) - 799 Points"
+            description="TOPCIT (Test of Practical Competency in IT)"
+            duration="Dec 2025 – Present"
+          />
+          <Certification
+            logo="oraclecloud.png"
+            title="OCI 2025 Certified AI Data Science Professional"
+            description="Oracle · 1Z0-1110-25"
+            duration="Aug 2025 – Aug 2027"
+          />
+          <Certification
+            logo="oraclecloud.png"
+            title="OCI 2025 Certified AI Foundations Associate"
+            description="Oracle · 1Z0-1122-25"
+            duration="Jul 2025 – Jul 2027"
+          />
+        </div>
+      </section>
 
-            {/**Projects */}
-      <div className="flex flex-col gap-y-4">
-        <h1 className="text-3xl font-bold mb-4">Projects</h1>
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading" className="section-heading">Projects</h2>
         <Project
-        imgsrc={"fake_news_detector_logo.png"}
-        viewCodeLink={"https://github.com/lindtseyyy/fake-news-detector-gemini-grounding.git"}
+          imgsrc="fake_news_detector_logo.png"
+          viewCodeLink="https://github.com/lindtseyyy/fake-news-detector-gemini-grounding.git"
           title="Fake News Detector"
           descriptions={[
             "Built a Vertex AI–powered web app that verifies news by comparing claims with real-time sources and providing confidence scores with supporting evidence, going beyond typical binary classification.",
           ]}
-          techstack={["React JS", "Flask", "Vertex AI", "Docker", 'Git']}
+          techstack={["React", "Flask", "Vertex AI", "Docker", "Git"]}
         />
-      </div>
+      </section>
 
     </div>
   );
