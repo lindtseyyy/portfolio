@@ -38,7 +38,7 @@ const Profile = () => (
       <a href="#skills-heading">Skills</a>
       <a href="#education-heading">Education</a>
       <a href="#certifications-heading">Certifications</a>
-      <a href="#leadership-heading">Leadership</a>
+      <a href="#leadership-heading">Activities</a>
       <a href="#projects-heading">Projects</a>
     </nav>
   </section>

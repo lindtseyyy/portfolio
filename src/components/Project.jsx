@@ -6,7 +6,7 @@ import Skill from "./Skill";
 const projectVisualClass = "flex aspect-[2/1] max-w-64 items-center justify-center overflow-hidden rounded-xl border border-neutral-800 bg-neutral-950 p-2";
 
 const Project = ({ imgsrc, visualIcon: VisualIcon, title, descriptions, techstack, viewCodeLink, liveDemoLink }) => (
-  <article className={`card-main grid max-w-3xl grid-cols-1 items-center gap-4 p-4 md:p-5${imgsrc || VisualIcon ? " md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)]" : ""}`}>
+  <article className={`card-main grid grid-cols-1 items-center gap-4 p-4 md:p-5${imgsrc || VisualIcon ? " md:grid-cols-[minmax(0,3fr)_minmax(0,5fr)]" : ""}`}>
     {imgsrc ? (
       <PortfolioImage src={imgsrc} alt="" className={projectVisualClass} />
     ) : VisualIcon ? (

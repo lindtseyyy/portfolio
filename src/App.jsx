@@ -1,10 +1,12 @@
 import "./App.css";
 import About from "./components/main/About";
+import DataStreamBackground from "./components/DataStreamBackground";
 import Profile from "./components/main/Profile";
 
 function App() {
   return (
     <>
+      <DataStreamBackground />
       <header id="top" className="masthead">
         <p className="masthead-descriptor">Full Stack Web Developer | AI &amp; Machine Learning</p>
       </header>
