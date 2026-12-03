@@ -1,33 +1,114 @@
 import { FaJava } from "react-icons/fa";
-import { LuDatabase, LuNetwork, LuOrbit, LuTerminal } from "react-icons/lu";
+import { LuBanknote, LuFileCheck2, LuHeartPulse, LuNetwork } from "react-icons/lu";
 import {
-  SiClaude, SiDocker, SiFlask, SiFlutter, SiGit, SiJavascript, SiLinux,
-  SiMongodb, SiNodedotjs, SiOpenai, SiPython, SiReact, SiSpringboot, SiTailwindcss, SiTypescript,
+  SiAndroid, SiClaude, SiDocker, SiExpress, SiFastapi, SiFlask, SiFlutter, SiGit,
+  SiGithub, SiJavascript, SiLinux, SiMysql, SiNextdotjs, SiNodedotjs, SiNumpy,
+  SiOllama, SiOpenai, SiOpencv, SiPandas, SiPostgresql, SiPython, SiPytorch,
+  SiReact, SiScikitlearn, SiSpringboot, SiSqlite, SiTailwindcss, SiTypescript,
 } from "react-icons/si";
 import { VscVscode } from "react-icons/vsc";
 import Skill from "../Skill";
 import Education from "../Education";
 import Project from "../Project";
 import Certification from "../Certification";
+import PortfolioImage from "../PortfolioImage";
 
 import { ProfileLinks } from "./Profile";
 
 const skillGroups = [
-  { title: "Languages", skills: [
-    ["JavaScript", SiJavascript], ["TypeScript", SiTypescript], ["Python", SiPython], ["Java", FaJava],
+  { title: "Languages & Databases", skills: [
+    ["Python", SiPython], ["Java", FaJava], ["JavaScript", SiJavascript], ["TypeScript", SiTypescript],
+    ["PostgreSQL", SiPostgresql], ["MySQL", SiMysql], ["SQLite", SiSqlite],
   ] },
-  { title: "Frontend & UI", skills: [
-    ["React", SiReact], ["React Native", SiReact], ["Flutter", SiFlutter], ["Tailwind CSS", SiTailwindcss],
+  { title: "Web & Mobile", skills: [
+    ["React", SiReact], ["Next.js", SiNextdotjs], ["Tailwind CSS", SiTailwindcss],
+    ["Spring Boot", SiSpringboot], ["Express.js", SiExpress], ["Node.js", SiNodedotjs],
+    ["Flask", SiFlask], ["FastAPI", SiFastapi], ["REST APIs", LuNetwork],
+    ["Flutter", SiFlutter], ["React Native", SiReact],
   ] },
-  { title: "Backend & Data", skills: [
-    ["Node.js", SiNodedotjs], ["Spring Boot", SiSpringboot], ["Flask", SiFlask],
-    ["REST APIs", LuNetwork], ["SQL", LuDatabase], ["MongoDB", SiMongodb],
+  { title: "AI/ML & Data", skills: [
+    ["PyTorch", SiPytorch], ["OpenCV", SiOpencv], ["YOLO"], ["Tesseract"],
+    ["Scikit-learn", SiScikitlearn], ["Pandas", SiPandas], ["NumPy", SiNumpy],
+    ["Matplotlib"], ["Seaborn"],
   ] },
-  { title: "DevOps & Tools", skills: [
-    ["Docker", SiDocker], ["Git", SiGit], ["Linux", SiLinux],
-    ["VS Code", VscVscode], ["Claude Code", SiClaude], ["Codex", SiOpenai], ["omp", LuTerminal],
-    ["Antigravity", LuOrbit],
+  { title: "Tools & Platforms", skills: [
+    ["Docker", SiDocker], ["Git", SiGit], ["GitHub", SiGithub], ["Linux", SiLinux],
+    ["VS Code", VscVscode], ["Android", SiAndroid], ["Ollama", SiOllama],
+    ["Codex", SiOpenai], ["Claude Code", SiClaude], ["Antigravity"],
   ] },
+];
+
+const leadershipActivities = [
+  {
+    title: "Build-Off Hackathon: Business Edition",
+    role: "Final Round Participant",
+    organizer: "Internet of Things Conference Philippines & 1st AI Philippine Expo — Mandaluyong City",
+    date: "November 2026",
+    logo: "/iot-conference-ai-expo.webp",
+    wideLogo: true,
+  },
+  {
+    title: "CodeKada: The Online Hackathon",
+    role: "Participant",
+    organizer: "DevKada Philippines — Online",
+    date: "May 2026",
+    logo: "/devkada-logo.webp",
+  },
+  {
+    title: "Computer Science Study Group",
+    role: "Tutor",
+    organizer: "Technological Institute of the Philippines–Quezon City",
+    date: "August 2025 – November 2025",
+    logo: "/tiplogo.png",
+  },
+];
+
+const projects = [
+  {
+    title: "Optical Clinic Management System (Client Project)",
+    imgsrc: "/mm-torres-optical-logo.webp",
+    viewCodeLink: "https://github.com/lindtseyyy/mmtorresoptical",
+    descriptions: [
+      "A full-stack system in development for patient records, inventory, and point-of-sale operations. Its patient and inventory modules digitize clinic workflows, with features based on client requirements.",
+    ],
+    techstack: ["React", "TypeScript", "Spring Boot", "PostgreSQL"],
+  },
+  {
+    title: "CardioSentry — AI ECG Screening System (Thesis Project)",
+    visualIcon: LuHeartPulse,
+    viewCodeLink: "https://github.com/lindtseyyy/cardiosentry-application",
+    descriptions: [
+      "A screening prototype that analyzes smartphone photos of 12-lead ECGs. It uses OpenCV to detect the sheet, correct perspective, and check image quality, and includes scan history and Grad-CAM visualizations. The thesis reports 93.0% mAP and 0.989 macro AUROC across 12 labels on held-out data.",
+    ],
+    techstack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "PyTorch", "OpenCV"],
+  },
+  {
+    title: "SuriQ AI — AI Procurement Verification System",
+    visualIcon: LuFileCheck2,
+    viewCodeLink: "https://github.com/solarkinn/suriq-ai",
+    descriptions: [
+      "Verifies construction procurement documents by parsing PDF, Excel, and Word files and applying OCR where needed. It flags discrepancies in specifications, quantities, and prices with references to the source documents.",
+    ],
+    techstack: ["Next.js", "TypeScript", "Python", "FastAPI", "SQLite", "Tesseract", "Ollama"],
+  },
+  {
+    title: "Philippine Currency Detector Application",
+    visualIcon: LuBanknote,
+    viewCodeLink: "https://github.com/DrPixels/currency-recognition-app",
+    descriptions: [
+      "Recognizes Philippine bills and coins in real time with YOLO, with spoken feedback and Android TalkBack support for visually impaired users.",
+    ],
+    techstack: ["Flutter", "YOLO", "Android"],
+  },
+  {
+    title: "Fake News Detector",
+    imgsrc: "fake_news_detector_logo.png",
+    viewCodeLink: "https://github.com/lindtseyyy/fake-news-detector-gemini-grounding.git",
+    descriptions: [
+      "Built a Vertex AI–powered web app that verifies news by comparing claims with real-time sources and providing confidence scores with supporting evidence, going beyond typical binary classification.",
+    ],
+    techstack: ["React", "Flask", "Vertex AI", "Docker", "Git"],
+  },
 ];
 
 const About = () => {
@@ -50,6 +131,10 @@ const About = () => {
               <Skill skillTitle="Machine Learning" />
               <Skill skillTitle="NLP" />
               <Skill skillTitle="Computer Vision" />
+              <Skill skillTitle="Generative AI" />
+              <Skill skillTitle="Full-Stack Development" />
+              <Skill skillTitle="Mobile App Development" />
+              <Skill skillTitle="Cloud Computing" />
             </div>
           </div>
           <ProfileLinks />
@@ -118,17 +203,35 @@ const About = () => {
         </div>
       </section>
 
+      <section aria-labelledby="leadership-heading">
+        <h2 id="leadership-heading" className="section-heading">Leadership &amp; Activities</h2>
+        <ul role="list" className="grid grid-cols-1 gap-4">
+          {leadershipActivities.map(({ title, role, organizer, date, logo, wideLogo }) => (
+            <li
+              key={title}
+              className="card-sub flex items-center gap-4 p-4 md:p-5"
+            >
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm font-semibold text-white md:text-base">{title}</h3>
+                <p className="mt-0.5 text-sm text-neutral-300">{role}</p>
+                <p className="text-sm text-neutral-400">{organizer}</p>
+                <p className="mt-1 font-mono text-xs text-neutral-400">{date}</p>
+              </div>
+              <PortfolioImage
+                src={logo}
+                alt=""
+                className={`logo-frame h-18! p-1! ${wideLogo ? "w-[42%]! max-w-36 sm:w-48! sm:max-w-full" : "w-18! max-w-full"}`}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="projects-heading">
         <h2 id="projects-heading" className="section-heading section-heading-compact">Projects</h2>
-        <Project
-          imgsrc="fake_news_detector_logo.png"
-          viewCodeLink="https://github.com/lindtseyyy/fake-news-detector-gemini-grounding.git"
-          title="Fake News Detector"
-          descriptions={[
-            "Built a Vertex AI–powered web app that verifies news by comparing claims with real-time sources and providing confidence scores with supporting evidence, going beyond typical binary classification.",
-          ]}
-          techstack={["React", "Flask", "Vertex AI", "Docker", "Git"]}
-        />
+        <div className="grid grid-cols-1 gap-4">
+          {projects.map((project) => <Project key={project.title} {...project} />)}
+        </div>
       </section>
 
     </div>

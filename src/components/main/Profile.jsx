@@ -1,6 +1,7 @@
 import { FaFacebook, FaGithub, FaLinkedin, FaInstagramSquare, FaFileDownload } from "react-icons/fa";
 import { LuMapPin } from "react-icons/lu";
 import { MdEmail } from "react-icons/md";
+import PortfolioImage from "../PortfolioImage";
 
 export function ProfileLinks() {
   return (
@@ -30,8 +31,16 @@ export function ProfileLinks() {
 
 const Profile = () => (
   <section className="profile">
-    <img src="picture.jpg" alt="Rhem Giou Salvador" className="profile-photo" />
+    <PortfolioImage src="/formal-portrait.webp" alt="Rhem Giou Salvador" className="profile-photo" />
     <h1>Rhem Giou Salvador</h1>
+    <nav className="profile-nav" aria-label="Portfolio sections">
+      <a href="#about-heading">About</a>
+      <a href="#skills-heading">Skills</a>
+      <a href="#education-heading">Education</a>
+      <a href="#certifications-heading">Certifications</a>
+      <a href="#leadership-heading">Leadership</a>
+      <a href="#projects-heading">Projects</a>
+    </nav>
   </section>
 );
 

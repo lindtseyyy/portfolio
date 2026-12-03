@@ -14,6 +14,62 @@ body {
 .card-main { @apply rounded-2xl; }
 .card-sub { @apply rounded-xl; }
 .logo-frame { @apply flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-neutral-800 bg-neutral-950 p-2; }
+
+.portfolio-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-image > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.portfolio-image[data-image-state="loading"],
+.portfolio-image[data-image-state="error"] {
+  background-color: #102c2c;
+  background-clip: padding-box;
+}
+
+.portfolio-image[data-image-state="loading"] > img,
+.portfolio-image[data-image-state="error"] > img {
+  opacity: 0;
+}
+
+.portfolio-image-progress {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: min(60%, 95px);
+  height: 5px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: #1b4947;
+  pointer-events: none;
+}
+
+.portfolio-image-progress::after {
+  width: calc(100% / 3);
+  height: 100%;
+  border-radius: inherit;
+  background-color: #34d399;
+  content: "";
+  animation: portfolio-image-progress-slide 1s ease-in-out infinite alternate;
+}
+
+@keyframes portfolio-image-progress-slide {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.portfolio-image[data-image-state="error"] {
+  background-image: radial-gradient(ellipse at center, #18403d, transparent 75%);
+}
+
 .section-heading { @apply mb-6 text-xl font-bold tracking-tight text-white md:text-2xl; }
 .section-heading-compact { @apply mb-4 text-lg md:text-xl; }
 .text-action { @apply inline-flex items-center gap-1.5 text-xs text-neutral-400 transition-colors hover:text-white motion-reduce:transition-none md:text-sm; }
@@ -22,7 +78,7 @@ body {
   --portrait-size: 160px;
   position: relative;
   margin-top: calc(-3rem - var(--portrait-size) / 2);
-  margin-bottom: 4rem;
+  margin-bottom: 2.5rem;
 }
 
 .profile-photo {
@@ -32,9 +88,40 @@ body {
   margin-inline: auto;
   border: 4px solid #111;
   border-radius: 50%;
+}
+.profile-photo > img {
   object-fit: cover;
 }
+.profile-photo .portfolio-image-progress {
+  height: 6px;
+}
 .profile h1 { margin: 16px 0 18px; font-size: clamp(30px, 5vw, 40px); font-weight: 800; line-height: 1.15; text-align: center; }
+.profile-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: 8px;
+  @apply rounded-xl border border-neutral-800/80 bg-neutral-900/40;
+}
+
+.profile-nav a {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 44px;
+  place-items: center;
+  padding: 4px 8px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  @apply rounded-lg bg-neutral-950 text-sm font-medium text-neutral-200 transition-colors motion-reduce:transition-none;
+}
+
+.profile-nav a:hover,
+.profile-nav a:focus-visible {
+  @apply bg-teal-950 text-emerald-200;
+}
+
 .about-intro { font-size: 14px; }
 .about-intro > div > h3 { @apply mt-6 mb-2.5 text-sm font-semibold text-white; }
 .profile-location { @apply mb-4 flex items-center gap-2 text-xs text-neutral-400 md:text-sm; }
@@ -70,11 +157,15 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .resume-link, .social-links a { transition: none; }
+  .portfolio-image-progress::after { animation: none; }
 }
 a:focus-visible { @apply outline-2 outline-offset-3 outline-emerald-400; }
 @media (max-width: 600px) {
   .masthead { min-height: 240px; }
   .profile { --portrait-size: 128px; }
+}
+@media (min-width: 640px) {
+  .profile-nav { display: flex; }
 }
 @media (min-width: 768px) {
   .profile { margin-top: calc(-5rem - var(--portrait-size) / 2); }

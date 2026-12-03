@@ -1,4 +1,5 @@
 import { LuArrowUpRight } from "react-icons/lu";
+import PortfolioImage from "./PortfolioImage";
 
 const Certification = ({ logo, title, description, duration, credentialUrl }) => {
   const Card = credentialUrl ? "a" : "article";
@@ -11,9 +12,7 @@ const Certification = ({ logo, title, description, duration, credentialUrl }) =>
       {...linkProps}
       className={`card-sub group relative flex items-start gap-4 p-4 md:p-5${credentialUrl ? " interactive-card" : ""}`}
     >
-      <div className="logo-frame">
-        <img src={logo} alt="" className="h-full w-full object-contain" />
-      </div>
+      <PortfolioImage src={logo} alt="" className="logo-frame" />
       <div className="min-w-0">
         <h3
           className={`line-clamp-2 text-sm font-semibold text-white md:text-base${credentialUrl ? " pr-5" : ""}`}
